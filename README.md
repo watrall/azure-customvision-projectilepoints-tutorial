@@ -36,6 +36,8 @@ Why does this matter? Archaeologists, museum professionals, and students often f
 The larger goal here is trust. Many scholars are wary of AI because it feels opaque or overly technical. This tutorial shows that with **Azure Custom Vision**, you can build and evaluate models in a **transparent, step-by-step process**. You’ll see how the system learns, how it reports its strengths and weaknesses, and how you can refine it. By demystifying the process, the tutorial aims to help archaeologists and museum scholars use AI critically, responsibly, and confidently in their own work.
 
 
+> **Before you start:** Microsoft will retire Azure Custom Vision on September 25, 2028. It is still a good way to learn how image classifiers work. For a project that needs to last longer, read Microsoft’s [advice on alternatives](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options).
+
 ## What You’ll Learn
 
 - Set up Azure resources on Free (F0) or Students tiers.  
@@ -60,7 +62,7 @@ The larger goal here is trust. Many scholars are wary of AI because it feels opa
   - **Image quality matters.** Clear, well-lit, in-focus images make it easier for the model to learn distinguishing patterns like fluting, base shape, or shoulder angles.  
   - Include variation: different lighting, backgrounds, and orientations. A model trained only on clean catalog shots may struggle with field photos.  
   - More images are always better—large, varied datasets usually produce more accurate models. But don’t worry if you’re starting small; even 50 images will let you complete this tutorial.  
-- No installs required—everything runs in the browser.  
+- No installs required. Everything runs in the browser, except the optional Python test in Step 9, which needs Python 3.  
 
 
 ## Understanding Computer Vision
@@ -83,7 +85,7 @@ The key strength of Azure Custom Vision is that it lets you train AI on your own
 
 It also scales with your needs. Start small in a classroom, then grow into museum-scale datasets. It works on Free (F0) and Azure for Students tiers, so you can experiment without cost. And because uploading, labeling, training, and testing all happen in one place, it’s less overwhelming than advanced platforms.
 
-Most importantly, Azure Custom Vision helps build trust. You get clear metrics—precision, recall, and a confusion matrix—to see where your model shines and where it struggles. This openness makes it easier to treat AI like a lab instrument you can calibrate and critique—not a magic oracle.
+Most importantly, Azure Custom Vision helps build trust. You get clear metrics, precision and recall, for each type to see where your model shines and where it struggles. This openness makes it easier to treat AI like a lab instrument you can calibrate and critique—not a magic oracle.
 
 
 ## Understanding Bias in Machine Learning
@@ -250,7 +252,7 @@ Now you let Azure do the heavy lifting: turning labeled images into a working mo
 
 ## 6) Evaluate like a researcher
 
-Numbers matter — but only if you know how to read them. Azure gives you precision, recall, and a confusion matrix.
+Numbers matter — but only if you know how to read them. Azure gives you precision and recall for each type.
 
 **What:** You’re interpreting model metrics to judge reliability.  
 **Why:** Evaluation tells you whether the model is trustworthy and where it struggles.  
@@ -260,7 +262,7 @@ Numbers matter — but only if you know how to read them. Azure gives you precis
 1. After training, review the **Performance** tab.  
 2. **Precision**: of the images predicted as Clovis, what percentage were truly Clovis?  
 3. **Recall**: of all Clovis images in the dataset, what percentage did the model correctly find?  
-4. **Confusion Matrix**: shows where misclassifications happen (e.g., Dalton images mislabeled as Kirk).  
+4. **Look for mix-ups**: use **Quick Test** on your held-out images. Write down the true type and the predicted type for each one. This simple table, called a confusion matrix, shows which types get mistaken for each other (e.g., Dalton labeled as Kirk).  
 5. Compare metrics across tags. If one type lags, plan to add more or better images for it.  
 
 
@@ -325,7 +327,7 @@ curl -X POST "PREDICTION_URL"   -H "Prediction-Key: PREDICTION_KEY"   -H "Conten
 
 ### Step-by-step (Python)
 1. Save an image (e.g., `testimage.jpg`) in your working directory.  
-2. Use the provided script:  
+2. Download [`scripts/predict.py`](scripts/predict.py) from this repository into a folder named `scripts`, then run:  
 
 ```bash
 python scripts/predict.py testimage.jpg
@@ -375,10 +377,11 @@ For colleagues or students without coding skills, you can make a drag-and-drop i
 1. Go to https://make.powerapps.com.  
 2. Create a new **Canvas App**.  
 3. Add a button: “Upload image.”  
-4. Connect to **Custom Vision** via the AI Builder connector.  
-5. Paste your Prediction URL and key.  
-6. Add a text box to display the returned tag and probability.  
-7. Save and share the app with colleagues.  
+4. Under **Data**, add the **Custom Vision** connector.  
+5. Enter your prediction key. For **Site URL**, enter the first part of your Prediction URL, up to `.com`.  
+6. Use the **Classify an image (V2)** action. It asks for your project ID and published name, which are both in your Prediction URL.  
+7. Add a text box to display the returned tag and probability.  
+8. Save and share the app with colleagues.  
 
 
 # Troubleshooting
