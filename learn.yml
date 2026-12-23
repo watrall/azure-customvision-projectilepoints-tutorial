@@ -1,0 +1,15 @@
+# How this appears on Learn, the Wunderkammer Labs learning library. Change it here, not in Learn.
+title: Projectile point classification with Azure Custom Vision
+description: Train a model that names the type of a North American projectile point from a photo and says how
+  confident it is. You label images, test the results and improve the dataset, all in the browser.
+topics:
+  - ai-ml
+tools:
+  - Azure Custom Vision
+difficulty: Beginner
+duration: About 2 hours
+license:
+  name: CC0 1.0
+  path: LICENSE
+anchors:
+  "#license--citation": "#citation"
